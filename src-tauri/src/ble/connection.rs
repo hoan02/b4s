@@ -29,6 +29,19 @@ async fn resolve_peripheral(device_id: &str) -> Result<Peripheral, String> {
     ))
 }
 
+fn should_disconnect_device() -> bool {
+    // BlueZ Device1.Disconnect tears down every profile, including active audio.
+    !cfg!(target_os = "linux")
+}
+
+async fn disconnect_device(peripheral: &Peripheral) {
+    if should_disconnect_device() {
+        let _ = peripheral.disconnect().await;
+    } else {
+        log::debug!("Leaving BlueZ device connected to preserve other profiles");
+    }
+}
+
 pub async fn connect(app: AppHandle, device_id: String) -> Result<BleDevice, BleError> {
     let _attempt = CONNECT_ATTEMPT
         .try_lock()
@@ -90,7 +103,7 @@ pub async fn connect(app: AppHandle, device_id: String) -> Result<BleDevice, Ble
     };
     super::runtime::join_session_tasks(session_tasks).await;
     if let Some(peripheral) = previous_peripheral {
-        let _ = peripheral.disconnect().await;
+        disconnect_device(&peripheral).await;
     }
 
     let _ = app.emit(
@@ -124,9 +137,9 @@ pub async fn connect(app: AppHandle, device_id: String) -> Result<BleDevice, Ble
             };
             super::runtime::join_session_tasks(session_tasks).await;
             if let Some(peripheral) = peripheral {
-                let _ = peripheral.disconnect().await;
+                disconnect_device(&peripheral).await;
             } else if let Ok(peripheral) = resolve_peripheral(&device_id).await {
-                let _ = peripheral.disconnect().await;
+                disconnect_device(&peripheral).await;
             }
             Err(error)
         }
@@ -147,9 +160,9 @@ async fn connect_one(
     }
     let mut first_connect = handshake::Handshake::new(30_000);
 
-    // Ensure not half-open
-    if peripheral.is_connected().await.unwrap_or(false) {
-        let _ = peripheral.disconnect().await;
+    // Do not reset a shared OS link on Linux: BlueZ disconnects audio profiles too.
+    if should_disconnect_device() && peripheral.is_connected().await.unwrap_or(false) {
+        disconnect_device(&peripheral).await;
         tokio::time::sleep(Duration::from_millis(300)).await;
     }
 
@@ -603,6 +616,11 @@ mod tests {
         assert!(runtime.connected_id.is_none());
         assert!(runtime.snapshot.device_id.is_none());
     }
+
+    #[test]
+    fn linux_keeps_the_shared_device_link_up() {
+        assert!(!cfg!(target_os = "linux") || !should_disconnect_device());
+    }
 }
 
 async fn apply_event(event: DeviceEvent, token: crate::device::session::SessionToken, opcode: u8) {
@@ -705,7 +723,7 @@ pub async fn disconnect(app: AppHandle) -> Result<(), String> {
                 let _ = p.unsubscribe(characteristic).await;
             }
         }
-        let _ = p.disconnect().await;
+        disconnect_device(&p).await;
     }
     // A new connection may have started while the OS was cleaning up.
     if BLE.lock().await.session.accepts(token) {
