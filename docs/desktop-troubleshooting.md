@@ -48,6 +48,17 @@ service, so connecting to the wrong entry fails.
 Collect the terminal log around the failed attempt, the exact on-screen error, and
 both entry names before reporting.
 
+### Linux and the shared Bluetooth link
+
+On Linux, B4S attaches to the BlueZ link the earbuds already use instead of
+tearing it down. Connecting therefore does not interrupt audio, and **Disconnect**
+in B4S only detaches the control session; the earbuds stay connected to the
+system. Use the system Bluetooth settings to disconnect them from the computer.
+
+BlueZ reports the audio and control profiles as a single device, and
+`Device1.Disconnect` closes all of them, so B4S never disconnects that shared
+link itself. Windows and macOS behavior is unchanged.
+
 ## Startup and the system tray
 
 The window-state plugin restores only the main window's position. B4S keeps its
