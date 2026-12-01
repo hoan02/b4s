@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Linux connect and disconnect no longer tear down the shared BlueZ link, so
+  active A2DP/HFP audio keeps playing. Thanks to Andrea C. G. Mennucci for the
+  fix (#17).
+
 ## 0.1.5 (beta) — 2026-10-13
 
 Published as a GitHub pre-release: installed 0.1.4 copies do not auto-update
