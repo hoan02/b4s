@@ -6,19 +6,19 @@
     "baseus bass ep10 nc",
     "bass ep10 nc"
   ],
-  "support": "scanOnly",
-  "protocolFamily": "unknown",
+  "support": "experimental",
+  "protocolFamily": "bp1Ultra",
   "capabilities": {},
   "connection": {
-    "transport": "unresolved",
-    "framing": "unresolved",
-    "serviceUuid": null,
-    "writeUuid": null,
-    "notifyUuid": null,
+    "transport": "bleGatt",
+    "framing": "headphone789c",
+    "serviceUuid": "53527aa4-29f7-ae11-4e74-997334782568",
+    "writeUuid": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac",
+    "notifyUuid": "654b749c-e37f-ae1f-ebab-40ca133e3690",
     "handshake": [],
     "initStateQuery": false,
     "firmwareVersions": [],
-    "provenance": "docs/model-profile-extraction.md; APK 2.17.0.1 identity extraction; control transport unresolved"
+    "provenance": "Issue #15 (firmware V1.1.21, app V2.19.0): scan name and GATT UUIDs reported, notifications enabled. APK 2.17.0.1 DeviceManager.Q0 suggests 789C framing. Battery queries only, replies unverified."
   },
   "eq": null,
   "image": null,

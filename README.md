@@ -6,7 +6,7 @@ English | [Tiếng Việt](README.vi.md) | [Español](README.es.md) | [简体中
 Switch noise cancelling (ANC), transparency and adaptive modes, adjust the EQ,
 turn on spatial audio and game mode, and read battery levels without the Baseus
 phone app. It works with the **Baseus Bass BP1 Pro** and **BP1 Ultra**, with
-experimental profiles for the **EP10 Ultra, EP10 Pro, Bowie M4s, Bowie MS1 and
+experimental profiles for the **EP10 Ultra, EP10 NC, EP10 Pro, Bowie M4s, Bowie MS1 and
 Bowie M3s**. Built with SolidJS, Tauri and Rust.
 
 [**Download the latest installer**](https://github.com/hoan02/b4s/releases/latest) · [Supported earbuds](#supported-baseus-earbuds) · [FAQ](#faq)
@@ -34,7 +34,8 @@ alone never turns a control on.
 | Bass BP1 Ultra | Experimental, tested on Windows | Battery, ANC, game mode, spatial audio, bass boost, LDAC, hearing protection, gestures, find earbuds, wind noise reduction when the earbuds report it. EQ/SoundFit unavailable |
 | Bass EP10 Ultra, Bowie M4s, Bowie MS1 | Experimental, not tested on hardware | Same controls as BP1 Ultra (shared adapter) |
 | Bass EP10 Pro, Bowie M3s | Experimental, not tested on hardware | ANC, spatial audio, game mode, bass boost, gestures, find earbuds, wind noise reduction and LDAC when the earbuds report them. EQ needs model parameters that are not captured yet |
-| 117 other Baseus models in the catalog | Recognition only | Name and image in the device list, no controls |
+| Bass EP10 NC | Experimental, unverified | Battery queries only. Settings are disabled pending hardware tests |
+| 116 other Baseus models in the catalog | Recognition only | Name and image in the device list, no controls |
 
 Some controls (touch gestures, in-ear detection, multipoint, wind noise
 reduction, LDAC on the BP1 Pro family, restore defaults) are marked **Experimental** in the

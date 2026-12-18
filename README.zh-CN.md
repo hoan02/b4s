@@ -5,7 +5,7 @@
 **B4S 是一款免费开源的桌面应用，可在电脑上控制 Baseus（倍思）蓝牙 LE 耳机。**
 无需手机上的 Baseus 应用，即可切换降噪（ANC）、通透和自适应模式，调节均衡器，
 开启空间音频和游戏模式，并查看电量。支持 **Baseus Bass BP1 Pro** 和
-**BP1 Ultra**，并为 **EP10 Ultra、EP10 Pro、Bowie M4s、Bowie MS1 和 Bowie M3s**
+**BP1 Ultra**，并为 **EP10 Ultra、EP10 NC、EP10 Pro、Bowie M4s、Bowie MS1 和 Bowie M3s**
 提供实验性配置。应用使用 SolidJS、Tauri 和 Rust 构建。
 
 [**下载最新安装包**](https://github.com/hoan02/b4s/releases/latest) · [支持的耳机](#支持的-baseus-耳机) · [常见问题](#常见问题)
@@ -32,7 +32,8 @@ B4S 只为已有审查配置的耳机启用控制。仅凭名称匹配不会开�
 | Bass BP1 Ultra | 实验性，已在 Windows 上测试 | 电量、ANC、游戏模式、空间音频、Bass Boost、LDAC、听力保护、触控手势。EQ/SoundFit 不可用 |
 | Bass EP10 Ultra、Bowie M4s、Bowie MS1 | 实验性，未在硬件上测试 | 与 BP1 Ultra 相同（共用适配器） |
 | Bass EP10 Pro、Bowie M3s | 实验性，未在硬件上测试 | ANC、空间音频、游戏模式、Bass Boost、手势、查找耳机，以及耳机上报时的风噪抑制和 LDAC。EQ 需要尚未采集的型号参数 |
-| 目录中其余 117 个 Baseus 型号 | 仅识别 | 在设备列表中显示名称和图片，无控制功能 |
+| Bass EP10 NC | 实验性，尚未验证 | 仅查询电量，实机验证前暂不开放设置 |
+| 目录中其余 116 个 Baseus 型号 | 仅识别 | 在设备列表中显示名称和图片，无控制功能 |
 
 部分控制（触控手势、入耳检测、多点连接、风噪抑制、BP1 Pro 系列的 LDAC、恢复默认设置）
 在应用中标记为**实验性**，并受 *Settings → Experimental mode* 控制。功能因型号

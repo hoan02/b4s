@@ -97,6 +97,30 @@ mod tests {
     use crate::protocol::{catalog_json, profile_for};
 
     #[test]
+    fn ep10_nc_only_queries_battery_in_experimental_mode() {
+        let model = crate::protocol::identify_model("Bass EP10 NC").unwrap();
+        assert_eq!(model.id, "bass-ep10-nc");
+        let profile = profile_for(Some(&model.id), None, None);
+        assert_eq!(profile.protocol, crate::protocol::ProtocolFamily::Bp1Ultra);
+        assert_eq!(
+            profile.connection.as_ref().unwrap().framing,
+            crate::catalog::WireFraming::Headphone789c
+        );
+        assert_eq!(
+            profile.capabilities,
+            crate::catalog::Capabilities::default()
+        );
+        crate::device::capability::set_experimental_mode(false);
+        assert!(plan_for(Some(&model), &profile).is_empty());
+        crate::device::capability::set_experimental_mode(true);
+        assert_eq!(
+            plan_for(Some(&model), &profile),
+            vec![StartupQuery::Battery]
+        );
+        crate::device::capability::set_experimental_mode(false);
+    }
+
+    #[test]
     fn verified_bp1_queries_declared_capabilities() {
         let model = catalog_json()
             .into_iter()

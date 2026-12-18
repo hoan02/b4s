@@ -6,7 +6,7 @@
 Bật/tắt chống ồn (ANC), xuyên âm và chế độ thích ứng, chỉnh EQ, dùng âm thanh
 không gian, chế độ game và xem pin mà không cần ứng dụng Baseus trên điện thoại.
 Hỗ trợ **Baseus Bass BP1 Pro** và **BP1 Ultra**, cùng profile thử nghiệm cho
-**EP10 Ultra, EP10 Pro, Bowie M4s, Bowie MS1 và Bowie M3s**. Xây dựng bằng
+**EP10 Ultra, EP10 NC, EP10 Pro, Bowie M4s, Bowie MS1 và Bowie M3s**. Xây dựng bằng
 SolidJS, Tauri và Rust.
 
 [**Tải bản cài đặt mới nhất**](https://github.com/hoan02/b4s/releases/latest) · [Tai nghe được hỗ trợ](#tai-nghe-baseus-được-hỗ-trợ) · [Hỏi đáp](#hỏi-đáp)
@@ -34,7 +34,8 @@ thiết bị thì không bao giờ tự bật chức năng.
 | Bass BP1 Ultra | Thử nghiệm, đã thử trên Windows | Pin, ANC, chế độ game, âm thanh không gian, bass boost, LDAC, bảo vệ thính giác, thao tác chạm. Chưa có EQ/SoundFit |
 | Bass EP10 Ultra, Bowie M4s, Bowie MS1 | Thử nghiệm, chưa thử trên phần cứng | Giống BP1 Ultra (dùng chung adapter) |
 | Bass EP10 Pro, Bowie M3s | Thử nghiệm, chưa thử trên phần cứng | ANC, âm thanh không gian, chế độ game, bass boost, thao tác chạm, tìm tai nghe, giảm tiếng ồn gió và LDAC khi tai nghe có báo. EQ cần tham số model chưa thu thập được |
-| 117 model Baseus khác trong catalog | Chỉ nhận diện | Hiện tên và ảnh trong danh sách, không có điều khiển |
+| Bass EP10 NC | Thử nghiệm, chưa xác minh | Chỉ truy vấn pin. Các chức năng chỉnh cài đặt đang tắt trong lúc chờ thử trên tai nghe thật |
+| 116 model Baseus khác trong catalog | Chỉ nhận diện | Hiện tên và ảnh trong danh sách, không có điều khiển |
 
 Một số điều khiển (thao tác chạm, phát hiện đeo tai, kết nối hai thiết bị, giảm
 tiếng ồn gió, LDAC trên nhóm BP1 Pro, khôi phục mặc định) được gắn nhãn
