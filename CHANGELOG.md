@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 — 2026-12-18
 
+- Add experimental BLE connection and battery queries for Bass EP10 NC
+  (#15). Battery replies still need hardware confirmation. Settings stay disabled.
+- Start hidden at login and retry auto-reconnect quietly (#16).
 - Linux connect and disconnect no longer tear down the shared BlueZ link, so
   active A2DP/HFP audio keeps playing. Thanks to Andrea C. G. Mennucci for the
   fix (#17).

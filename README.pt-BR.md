@@ -6,7 +6,7 @@
 Alterne o cancelamento de ruído (ANC), a transparência e o modo adaptativo,
 ajuste o equalizador, ative o áudio espacial e o modo jogo e veja a bateria sem
 usar o app da Baseus no celular. Funciona com **Baseus Bass BP1 Pro** e **BP1
-Ultra**, com perfis experimentais para **EP10 Ultra, EP10 Pro, Bowie M4s, Bowie
+Ultra**, com perfis experimentais para **EP10 Ultra, EP10 NC, EP10 Pro, Bowie M4s, Bowie
 MS1 e Bowie M3s**. Foi desenvolvido com SolidJS, Tauri e Rust.
 
 [**Baixar o instalador mais recente**](https://github.com/hoan02/b4s/releases/latest) · [Fones compatíveis](#fones-baseus-compatíveis) · [Perguntas frequentes](#perguntas-frequentes)
@@ -34,7 +34,8 @@ liga um controle por si só.
 | Bass BP1 Ultra | Experimental, testado no Windows | Bateria, ANC, modo jogo, áudio espacial, Bass Boost, LDAC, proteção auditiva, gestos. EQ/SoundFit indisponíveis |
 | Bass EP10 Ultra, Bowie M4s, Bowie MS1 | Experimental, não testado em hardware | Os mesmos controles do BP1 Ultra (adaptador compartilhado) |
 | Bass EP10 Pro, Bowie M3s | Experimental, não testado em hardware | ANC, áudio espacial, modo jogo, Bass Boost, gestos, localizar fones, redução de ruído de vento e LDAC quando os fones os informam. O EQ precisa de parâmetros do modelo ainda não capturados |
-| Outros 117 modelos Baseus do catálogo | Apenas detecção | Nome e imagem na lista, sem controles |
+| Bass EP10 NC | Experimental, sem verificação | Apenas consultas de bateria. Ajustes desativados até os testes com os fones |
+| Outros 116 modelos Baseus do catálogo | Apenas detecção | Nome e imagem na lista, sem controles |
 
 Alguns controles (gestos de toque, detecção no ouvido, multiponto, redução de
 ruído de vento, LDAC na família BP1 Pro, restaurar padrões) aparecem como **Experimental**
